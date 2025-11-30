@@ -1,0 +1,650 @@
+/* ================================================================= */
+/* ND's REFRESHMENT - STYLE CSS PROFESSIONNEL (2025) */
+/* Approche Modulaire, Design System Light, Performance Optimisée. */
+/* ================================================================= */
+
+/* ================================================= */
+/* 0. DESIGN TOKENS (VARIABLES DE COULEUR, TYPOGRAPHIE & ESPACEMENT) */
+/* ================================================= */
+
+:root {
+    /* --- Couleurs de la Charte Graphique --- */
+    --nds-black: #1a1a1a;
+    --nds-white: #ffffff;
+    --nds-orange: #ff7f00; /* Primaire | Couleur d'action principale (CTA) */
+    --nds-green: #38a169; /* Secondaire | Couleur nature et fraîcheur */
+    
+    /* --- Fonds et Textes --- */
+    --nds-dark-bg: #212121; /* Fond des sections sombres (Noir/Gris très foncé) */
+    --nds-light-bg: #f8f8f8; /* Fond des sections claires (Blanc cassé) */
+    --nds-text-dark: #333333;
+    --nds-text-light: #e0e0e0;
+    --nds-border-color: #e0e0e0;
+
+    /* --- Ombres --- */
+    --nds-shadow-default: rgba(0, 0, 0, 0.1);
+    --nds-shadow-hover: rgba(0, 0, 0, 0.2);
+    --nds-shadow-cta: rgba(255, 127, 0, 0.4);
+
+    /* --- Typographie --- */
+    --nds-font-primary: 'Poppins', 'Helvetica Neue', Arial, sans-serif; /* Poppins pour un look moderne */
+    --nds-font-secondary: 'Georgia', serif;
+    --nds-font-weight-bold: 700;
+    --nds-line-height: 1.6;
+}
+
+/* Importation de la police Google Fonts (à ajouter dans l'HTML) */
+/* @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap'); */
+
+/* ================================================= */
+/* 0.5. GLOBAL & RESET AMÉLIORÉ */
+/* ================================================= */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--nds-font-primary);
+    color: var(--nds-text-dark);
+    background-color: var(--nds-white);
+    padding-top: 90px; /* Décalage pour le header fixe */
+    line-height: var(--nds-line-height);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: var(--nds-font-weight-bold);
+    color: var(--nds-text-dark);
+    line-height: 1.2;
+}
+
+/* ================================================= */
+/* 0.7. UTILITAIRES & ACCESSIBILITÉ */
+/* ================================================= */
+
+.text-nds-green { color: var(--nds-green) !important; }
+.text-nds-orange { color: var(--nds-orange) !important; }
+.bg-nds-dark { background-color: var(--nds-dark-bg) !important; }
+.bg-nds-light { background-color: var(--nds-light-bg) !important; }
+.text-light-subtle { color: var(--nds-text-light) !important; }
+
+/* Utilitaires pour l'accessibilité */
+:focus {
+    outline: 2px solid var(--nds-orange);
+    outline-offset: 2px;
+}
+.nds-skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--nds-orange);
+    color: var(--nds-white);
+    padding: 8px;
+    z-index: 9999;
+    transition: top 0.3s ease-in;
+}
+.nds-skip-link:focus {
+    top: 0;
+}
+
+/* ================================================= */
+/* 1. HEADER & NAVIGATION (nds-header, nds-nav) */
+/* ================================================= */
+
+.nds-header {
+    background-color: var(--nds-black);
+    box-shadow: 0 4px 15px var(--nds-shadow-hover);
+    padding: 15px 0;
+    transition: background-color 0.3s;
+}
+
+.nds-card-img{
+    border-bottom: solid orangered 1px;
+}
+
+.nds-logo-brand {
+    font-family: var(--nds-font-secondary);
+    font-weight: 800;
+    font-size: 1.8rem;
+    color: var(--nds-white) !important;
+    letter-spacing: 1.5px;
+}
+
+/* Liens de Navigation Principaux */
+.nds-nav-links .nav-link {
+    color: var(--nds-text-light) !important;
+    font-weight: 600;
+    margin: 0 20px;
+    padding-bottom: 10px;
+    position: relative;
+    transition: color 0.3s ease, transform 0.2s;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+}
+
+.nds-nav-links .nav-link:hover {
+    color: var(--nds-orange) !important;
+}
+
+/* Effet spécial : Soulignement animé raffiné */
+.nds-nav-links .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    background: var(--nds-orange);
+    left: 50%;
+    bottom: 0;
+    transition: width 0.4s cubic-bezier(0.25, 0.1, 0.25, 1), left 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.nds-nav-links .nav-link:hover::after,
+.nds-nav-links .nav-link.active::after {
+    width: 100%;
+    left: 0;
+    background: var(--nds-green); /* Couleur active en vert */
+}
+
+/* Boutons d'Icônes (Interaction Utilisateur) */
+.nds-btn-icon {
+    color: var(--nds-text-light);
+    background: none;
+    border: none;
+    font-size: 1.35rem;
+    padding: 8px 12px;
+    transition: color 0.3s ease, transform 0.2s, background-color 0.2s;
+    border-radius: 50%;
+}
+.nds-btn-icon:hover {
+    color: var(--nds-orange);
+    background-color: rgba(255, 127, 0, 0.1);
+    transform: scale(1.05);
+}
+
+.nds-cart-badge {
+    background-color: var(--nds-orange) !important;
+    color: var(--nds-white);
+    top: -5px !important; /* Ajustement plus précis */
+    right: -5px !important;
+    font-size: 0.65rem;
+    padding: 4px 7px;
+    border: 2px solid var(--nds-black);
+    box-shadow: 0 0 5px var(--nds-black);
+}
+
+/* Barre de Recherche Dynamique (Dépliée) */
+.nds-dynamic-search {
+    background-color: var(--nds-dark-bg);
+    position: fixed;
+    top: 90px; /* Aligné sous le header */
+    width: 100%;
+    z-index: 1020;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.7);
+    animation: fadeInDown 0.4s ease-out;
+}
+.nds-search-input {
+    background-color: var(--nds-white);
+    border: 3px solid var(--nds-orange);
+    box-shadow: none;
+    height: 55px;
+    font-size: 1.1rem;
+    color: var(--nds-text-dark);
+}
+.nds-search-input:focus {
+    border-color: var(--nds-green);
+    box-shadow: 0 0 0 0.25rem rgba(56, 161, 105, 0.25); /* Anneau de focus vert */
+}
+.nds-filter-badge {
+    background-color: var(--nds-green) !important;
+    color: var(--nds-white);
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-radius: 50px;
+    font-weight: 600;
+}
+.nds-filter-badge:hover {
+    background-color: var(--nds-orange) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* ================================================= */
+/* 2. BOUTONS CTA (Call to Action) */
+/* ================================================= */
+
+/* Bouton CTA Principal (ORANGE - Forte visibilité) */
+.nds-cta-btn {
+    background-color: var(--nds-orange);
+    border: 3px solid var(--nds-orange);
+    color: var(--nds-white);
+    font-weight: var(--nds-font-weight-bold);
+    padding: 18px 45px;
+    border-radius: 50px;
+    transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 15px var(--nds-shadow-cta);
+    position: relative;
+    overflow: hidden;
+}
+.nds-cta-btn:hover {
+    background-color: var(--nds-green); /* Changement de couleur au survol */
+    border-color: var(--nds-green);
+    transform: translateY(-5px) scale(1.02); /* Effet d'animation important */
+    box-shadow: 0 10px 20px rgba(56, 161, 105, 0.6);
+}
+/* Effet "ripple" sur le CTA principal pour un meilleur feedback */
+.nds-cta-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transition: width 0.6s, height 0.6s;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+}
+.nds-cta-btn:active::before {
+    width: 300%;
+    height: 300%;
+}
+
+/* Bouton CTA Secondaire (VERT - Moins intrusif) */
+.nds-cta-btn-secondary {
+    background-color: var(--nds-green);
+    border: 3px solid var(--nds-green);
+    color: var(--nds-white);
+    font-weight: var(--nds-font-weight-bold);
+    padding: 15px 40px;
+    border-radius: 50px;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+.nds-cta-btn-secondary:hover {
+    background-color: var(--nds-orange); /* Changement de couleur au survol */
+    border-color: var(--nds-orange);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Bouton CTA Inversé (Sur fond foncé/orange) */
+.nds-cta-btn-inverted {
+    background-color: var(--nds-white);
+    color: var(--nds-orange);
+    border: 2px solid var(--nds-white);
+    font-weight: 600;
+    padding: 10px 25px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+.nds-cta-btn-inverted:hover {
+    background-color: var(--nds-green);
+    color: var(--nds-white);
+    border-color: var(--nds-green);
+    transform: scale(1.05);
+}
+
+
+/* ================================================= */
+/* 3. SECTION HÉRO (hero-section) */
+/* ================================================= */
+
+.hero-section {
+    /* Utilisation d'une image de haute qualité */
+    /*background: url('hero-nds-premium.jpg') no-repeat center center/cover;*/ 
+    background: url('images/BackgroundImage.png') no-repeat center center/cover;
+    height: 90vh; /* Légèrement réduit */
+    position: relative;
+    overflow: hidden;
+    
+}
+
+/* Overlay sombre pour la lisibilité et un effet premium */
+/*.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.2) 60%, rgba(0, 0, 0, 0.8) 100%);
+    z-index: 1;
+}*/
+
+.hero-content {
+    z-index: 2;
+    padding-top: 100px !important; /* Ajusté */
+}
+
+.nds-title-shadow {
+    text-shadow: 0 8px 15px rgba(0, 0, 0, 0.9);
+}
+
+
+/* ================================================= */
+/* 4. COMPOSANTS (Titre, Card Produit, Card Service) */
+/* ================================================= */
+
+image{
+    border: 5px solid orange;
+}
+
+/* Titre de Section Primaire (Centré avec soulignement stylisé) */
+.nds-heading-primary {
+    font-family: var(--nds-font-secondary);
+    color: var(--nds-text-dark);
+    font-size: 2.8rem;
+    position: relative;
+    padding-bottom: 20px;
+}
+.nds-heading-primary span {
+    color: var(--nds-orange); /* Mise en évidence du mot-clé */
+}
+.nds-heading-primary::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    height: 4px;
+    width: 100px;
+    background-color: var(--nds-green);
+    border-radius: 4px;
+}
+
+/* Carte Produit (nds-product-card) */
+.nds-product-card {
+    background: var(--nds-white);
+    border: 1px solid var(--nds-border-color);
+    border-radius: 18px;
+    transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+    cursor: pointer;
+    overflow: hidden;
+}
+.nds-product-card:hover {
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+    border-color: var(--nds-green);
+    transform: translateY(-3px);
+}
+
+.nds-card-img {
+    height: 250px; /* Augmenté pour l'impact */
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.nds-product-card:hover .nds-card-img {
+    transform: scale(1.1); /* Zoom plus prononcé au survol */
+    filter: brightness(0.95);
+}
+
+.nds-price {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--nds-orange);
+    display: block; /* S'assure que c'est un bloc */
+    margin-top: 5px;
+}
+
+.nds-price1 {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--nds-orange);
+    display: block; /* S'assure que c'est un bloc */
+    margin-top: 5px;
+}
+
+.nds-add-to-cart-btn {
+    background-color: var(--nds-green);
+    border-color: var(--nds-green);
+    color: var(--nds-white);
+    width: 100%;
+    font-weight: 600;
+    padding: 10px 0;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+.nds-add-to-cart-btn:hover {
+    background-color: var(--nds-dark-bg);
+    border-color: var(--nds-dark-bg);
+    transform: scale(1.01);
+}
+
+/* Carte Service (nds-service-card) */
+.nds-service-card {
+    background: var(--nds-white);
+    border: 1px solid var(--nds-border-color);
+    border-radius: 15px;
+    transition: all 0.4s ease;
+    min-height: 280px; /* Augmenté */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+.nds-service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--nds-green);
+    transition: all 0.4s ease;
+    transform: scaleX(0);
+    transform-origin: left;
+}
+.nds-service-card:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    transform: translateY(-5px);
+}
+.nds-service-card:hover::before {
+    transform: scaleX(1);
+    background: var(--nds-orange);
+}
+
+.nds-service-icon-orange {
+    color: var(--nds-orange);
+    transition: color 0.4s;
+}
+.nds-service-card:hover .nds-service-icon-orange {
+    color: var(--nds-green);
+}
+
+.nds-read-more-link {
+    color: var(--nds-green);
+    font-weight: 600;
+    text-decoration: none;
+    position: relative;
+    transition: all 0.3s;
+}
+.nds-read-more-link::after {
+    content: ' →';
+    display: inline-block;
+    margin-left: 0;
+    opacity: 0;
+    transition: all 0.3s;
+}
+.nds-read-more-link:hover {
+    color: var(--nds-orange);
+}
+.nds-read-more-link:hover::after {
+    opacity: 1;
+    margin-left: 5px;
+}
+
+/* ================================================= */
+/* 5. SECTION VALEURS & TÉMOIGNAGES (nds-value-box, nds-testimonial) */
+/* ================================================= */
+
+.nds-section-bg-dark {
+    background-color: var(--nds-dark-bg);
+}
+
+.nds-value-box {
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    transition: all 0.4s ease;
+    min-height: 180px;
+    padding: 30px;
+}
+.nds-value-box:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: var(--nds-orange);
+    box-shadow: 0 0 20px rgba(255, 127, 0, 0.2);
+}
+
+/* Composant Témoignage */
+.nds-testimonial-card {
+    background: var(--nds-white);
+    border-radius: 15px;
+    box-shadow: 0 10px 25px var(--nds-shadow-default);
+    transition: all 0.3s ease;
+    padding: 30px;
+}
+.nds-testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px var(--nds-shadow-hover);
+}
+.nds-rating {
+    color: var(--nds-orange);
+}
+
+/* ================================================= */
+/* 6. BANDEAU CTA & FOOTER */
+/* ================================================= */
+
+.nds-bandeau-cta {
+    background-color: var(--nds-orange);
+    background-image: linear-gradient(to right, #ff9900, var(--nds-orange), #ff6f00);
+}
+
+.nds-footer {
+    background-color: var(--nds-black);
+    color: var(--nds-white);
+}
+
+.nds-footer-about {
+    border-right: 1px solid rgba(255, 255, 255, 0.1); /* Ligne de séparation */
+}
+
+.nds-footer-link {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    line-height: 2.2;
+}
+.nds-footer-link:hover {
+    color: var(--nds-green);
+    transform: translateX(5px);
+}
+
+.nds-social-icon {
+    color: var(--nds-white);
+    font-size: 1.5rem;
+    transition: color 0.3s ease, transform 0.3s;
+    margin-right: 10px;
+}
+.nds-social-icon:hover {
+    color: var(--nds-orange);
+    transform: scale(1.2);
+}
+
+
+/* ================================================= */
+/* 7. ANIMATIONS & EFFETS SPÉCIAUX (Micro-interactions) */
+/* ================================================= */
+
+/* Keyframes */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.animate-fade-in { animation: fadeIn 1.5s ease-out 0.5s forwards; opacity: 0; }
+
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.animate-slide-up { animation: slideUp 1.2s ease-out 0.8s forwards; opacity: 0; }
+
+@keyframes zoomIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+.animate-zoom-in { animation: zoomIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) 1.2s forwards; opacity: 0; }
+
+/* Micro-interactions */
+.hover-scale {
+    transition: transform 0.3s ease, box-shadow 0.3s;
+}
+.hover-scale:hover {
+    transform: scale(1.03);
+}
+
+.hover-bounce {
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.hover-bounce:hover {
+    transform: translateY(-8px); /* Plus d'impact */
+}
+
+.hover-rotate {
+    transition: transform 0.4s ease-out;
+}
+.hover-rotate:hover {
+    transform: rotate(2deg) scale(1.02);
+}
+
+
+/* ================================================= */
+/* 8. RESPONSIVE DESIGN AVANCÉ (Media Queries) */
+/* ================================================= */
+
+/* XL Devices (Écrans larges) */
+@media (min-width: 1400px) {
+    .container {
+        max-width: 1320px;
+    }
+}
+
+/* Lg Devices (Écrans d'ordinateurs portables) */
+@media (max-width: 1200px) {
+    .nds-nav-links .nav-link { margin: 0 10px; }
+    .nds-logo-brand { font-size: 1.6rem; }
+}
+
+/* Md Devices (Tablettes et petits ordinateurs) */
+@media (max-width: 991.98px) {
+    body { padding-top: 80px; }
+    .hero-section { height: 65vh; }
+    .nds-header { padding: 10px 0; }
+    .nds-dynamic-search { top: 80px; }
+    .nds-logo-brand { font-size: 1.5rem; }
+    .nds-footer-about { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.1); margin-bottom: 30px; padding-bottom: 30px; }
+    .nds-nav-links { margin-top: 15px; } /* Marge pour la version mobile */
+}
+
+/* Sm Devices (Téléphones mobiles) */
+@media (max-width: 576px) {
+    body { padding-top: 70px; }
+    .hero-section { height: 50vh; }
+    .hero-content h1 { font-size: 2.2rem !important; }
+    .hero-content p { font-size: 1rem; }
+    .nds-cta-btn { padding: 12px 25px; font-size: 0.9rem; }
+    .nds-heading-primary { font-size: 2rem; }
+    .nds-product-card, .nds-service-card { margin-bottom: 25px; }
+    .nds-footer h5 { margin-top: 20px; }
+    .nds-footer-about { margin-bottom: 20px; padding-bottom: 20px; }
+}

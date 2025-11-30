@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ND's REFRESHMENT - Catalogue de Produits et Services Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="style-products.css">
+</head>
+<body>
+    <header class="navbar navbar-expand-lg fixed-top nds-header" data-bs-theme="dark">
+        <div class="container-fluid px-4 px-md-5">
+            <a class="navbar-brand nds-logo-brand" href="index.html" aria-label="Accueil ND's Refreshment">
+                <i class="fas fa-leaf me-2 text-nds-green"></i> ND's REFRESHMENT
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto nds-nav-links">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="products.html" aria-current="page">Nos Produits</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Nos Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact </a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <button class="btn nds-btn-icon me-2 me-md-3" type="button" data-bs-toggle="collapse" data-bs-target="#searchBar" aria-expanded="false" aria-controls="searchBar" title="Ouvrir la barre de recherche">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <a href="login.html" class="btn nds-btn-icon me-2 me-md-3" title="Mon Compte Utilisateur">
+                        <i class="fas fa-user-circle"></i>
+                    </a>
+                    <a href="cart.html" class="btn nds-btn-icon position-relative nds-cart-btn" title="Voir le Panier">
+                        <i class="fas fa-shopping-basket"></i>
+                        <span class="badge rounded-pill nds-cart-badge" id="cart-count">3</span> 
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main id="main-content">
+
+        <section class="page-hero-title bg-nds-dark text-white py-5 py-lg-5" role="region" aria-label="Catalogue de produits">
+            <div class="container text-center">
+                <h1 class="display-3 fw-bolder text-nds-orange">Catalogue Complet ND's Refreshment</h1>
+                <p class="lead text-light-subtle mb-0">Découvrez l'intégralité de nos jus, pâtisseries, et services traiteur, classés par catégorie.</p>
+                <nav aria-label="Fil d'Ariane" class="d-flex justify-content-center mt-3">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="index.html" class="text-white-50 text-decoration-none">Accueil</a></li>
+                        <li class="breadcrumb-item active text-nds-green fw-bold" aria-current="page">Nos Produits</li>
+                    </ol>
+                </nav>
+            </div>
+        </section>
+
+        <section class="py-5 py-lg-6 bg-nds-light">
+            <div class="container">
+                <div class="row">
+                    
+                    <aside class="col-lg-3 mb-4 mb-lg-0" role="complementary" aria-label="Filtres de produits">
+                        <div class="nds-filter-sidebar p-4 shadow-sm bg-white rounded-3 sticky-top">
+                            <h3 class="fw-bold mb-4 nds-filter-title"><i class="fas fa-filter me-2 text-nds-green"></i> Affiner votre Recherche</h3>
+                            
+                            <div class="nds-filter-group mb-4">
+                                <h5 class="fw-bold text-nds-dark mb-3">Catégories</h5>
+                                <div class="list-group nds-filter-list" role="tablist">
+                                    <button class="list-group-item list-group-item-action nds-filter-btn active" data-filter="all" role="tab" aria-selected="true" id="filter-all">
+                                        <i class="fas fa-layer-group me-2"></i> Tous les Produits
+                                    </button>
+                                    <button class="list-group-item list-group-item-action nds-filter-btn" data-filter="jus" role="tab" aria-selected="false" id="filter-jus">
+                                        <i class="fas fa-bottle-water me-2"></i> Jus & Boissons Pures
+                                    </button>
+                                    <button class="list-group-item list-group-item-action nds-filter-btn" data-filter="patisserie" role="tab" aria-selected="false" id="filter-patisserie">
+                                        <i class="fas fa-cookie-bite me-2"></i> Pâtisseries & Gâteaux
+                                    </button>
+                                    <button class="list-group-item list-group-item-action nds-filter-btn" data-filter="traiteur" role="tab" aria-selected="false" id="filter-traiteur">
+                                        <i class="fas fa-utensils me-2"></i> Services Traiteur & Gamelles
+                                    </button>
+                                    <button class="list-group-item list-group-item-action nds-filter-btn" data-filter="mix" role="tab" aria-selected="false" id="filter-mix">
+                                        <i class="fas fa-cocktail me-2"></i> Assortiments Mix & Cocktails
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="nds-filter-group mb-4">
+                                <h5 class="fw-bold text-nds-dark mb-3">Filtrer par Prix (Max)</h5>
+                                <input type="range" class="form-range nds-range-slider" min="500" max="50000" step="500" value="50000" id="priceRange">
+                                <p class="small text-muted mb-0">Prix Max: <span id="priceValue" class="fw-bold text-nds-orange">50,000 XOF</span></p>
+                            </div>
+                            
+                            <div class="nds-filter-group">
+                                <h5 class="fw-bold text-nds-dark mb-3">Qualité / Caractéristiques</h5>
+                                <div class="form-check nds-checkbox-check">
+                                    <input class="form-check-input" type="checkbox" value="bio" id="checkBio">
+                                    <label class="form-check-label small" for="checkBio"><i class="fas fa-check-circle text-nds-green me-2"></i> Bio & Sans Conservateurs</label>
+                                </div>
+                                <div class="form-check nds-checkbox-check">
+                                    <input class="form-check-input" type="checkbox" value="bestseller" id="checkBestseller">
+                                    <label class="form-check-label small" for="checkBestseller"><i class="fas fa-star me-2 text-nds-orange"></i> Meilleures Ventes (Bestseller)</label>
+                                </div>
+                                <div class="form-check nds-checkbox-check">
+                                    <input class="form-check-input" type="checkbox" value="pique" id="checkPique">
+                                    <label class="form-check-label small" for="checkPique"><i class="fas fa-pepper-hot me-2 text-danger"></i> Piquant / Épicé</label>
+                                </div>
+                            </div>
+                            
+                            <button class="btn nds-cta-btn-secondary w-100 mt-4 small fw-bold" id="applyFiltersBtn"><i class="fas fa-search-plus me-2"></i> Appliquer les Filtres</button>
+                        </div>
+                    </aside>
+
+                    <div class="col-lg-9">
+                        <div class="row mb-4 align-items-center">
+                            <div class="col-md-6">
+                                <p class="lead text-nds-dark mb-0"><span class="fw-bold" id="productCount">15</span> Articles trouvés dans <span class="text-nds-orange fw-bold" id="currentCategory">Tous les Produits</span></p>
+                            </div>
+                            <div class="col-md-6 text-md-end">
+                                <select class="form-select w-auto d-inline-block nds-sort-select">
+                                    <option selected>Trier par Nouveauté</option>
+                                    <option value="price-asc">Prix Croissant</option>
+                                    <option value="price-desc">Prix Décroissant</option>
+                                    <option value="rating">Meilleures Notes</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row g-4 nds-product-grid" id="productGrid" role="tabpanel" aria-labelledby="filter-all">
+                            
+                            <div class="col-lg-4 col-md-6 nds-product-item" 
+                                data-category="jus" data-price="2000" data-stock="in-stock" data-tags="naturel,vitamine-c,bestseller"
+                                data-product-name="Ananas Gingembre"
+                                data-product-desc="Épice et fraîcheur. Un classique camerounais revisité. Riche en Vitamine C et booste l'immunité."
+                                data-product-img="images/anana_gingimbre.png"
+                                data-product-type="boisson"
+                                data-product-price-l="2000"
+                                data-product-price-05l="1000">
+                                <article class="nds-product-card p-3 shadow-sm hover-scale nds-open-modal" role="button" tabindex="0">
+                                    <div class="nds-badges">
+                                        <span class="nds-badge-new">Nouveau</span>
+                                        <span class="nds-badge-best-seller">TOP VENTE</span>
+                                    </div>
+                                    <figure class="mb-3 overflow-hidden rounded-top-2">
+                                        <img src="images/anana_gingimbre.png" alt="Jus Ananas Gingembre Premium" class="img-fluid rounded nds-card-img" loading="lazy">
+                                    </figure>
+                                    <div class="card-body p-2">
+                                        <h4 class="fw-bold text-nds-dark">Ananas Gingembre</h4>
+                                        <p class="text-muted small mb-3">Épice et fraîcheur. Un classique camerounais revisité.</p>
+                                        <div class="nds-card-action-bar">
+                                            <div class="prix">
+                                                <span class="nds-price">2000F/L</span>
+                                                <span class="nds-price1">1000F(0.5L)</span>
+                                            </div>
+                                            <button class="btn nds-add-to-cart-btn small w-100 mt-2"><i class="fas fa-cart-plus"></i> Ajouter (1L)</button>
+                                        </div>
+                                        <small class="text-nds-green fw-bold mt-3 d-block"><i class="fas fa-tag"></i> Jus Premium</small>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <div class="col-lg-4 col-md-6 nds-product-item" 
+                                data-category="jus" data-price="2000" data-stock="low-stock" data-tags="bio,superaliment"
+                                data-product-name="Baobab Pur"
+                                data-product-desc="Source de vitalité et goût unique d'Afrique. Riche en fibres, potassium et vitamine C. Idéal pour la digestion."
+                                data-product-img="images/baobab.png"
+                                data-product-type="boisson"
+                                data-product-price-l="2000"
+                                data-product-price-05l="1000">
+                                <article class="nds-product-card p-3 shadow-sm hover-scale nds-open-modal" role="button" tabindex="0">
+                                    <div class="nds-badges">
+                                        <span class="nds-badge-limited">Stock Bas</span>
+                                    </div>
+                                    <figure class="mb-3 overflow-hidden rounded-top-2">
+                                        <img src="images/baobab.png" alt="Jus de Baobab Vitalité d'Afrique" class="img-fluid rounded nds-card-img" loading="lazy">
+                                    </figure>
+                                    <div class="card-body p-2">
+                                        <h4 class="fw-bold text-nds-dark">Baobab Pur</h4>
+                                        <p class="text-muted small mb-3">Source de vitalité et goût unique d'Afrique. Superaliment.</p>
+                                        <div class="nds-card-action-bar">
+                                            <div class="prix">
+                                                <span class="nds-price">2000F/L</span>
+                                                <span class="nds-price1">1000F(0.5L)</span>
+                                            </div>
+                                            <button class="btn nds-add-to-cart-btn small w-100 mt-2"><i class="fas fa-cart-plus"></i> Ajouter (1L)</button>
+                                        </div>
+                                        <small class="text-nds-green fw-bold mt-3 d-block"><i class="fas fa-tag"></i> Jus Bio Premium</small>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <div class="col-lg-4 col-md-6 nds-product-item" 
+                                data-category="patisserie" data-price="15000" data-stock="in-stock" data-tags="artisanale,commande-speciale"
+                                data-product-name="Tarte Tatin Classique"
+                                data-product-desc="Caramélisation parfaite, pâte feuilletée croustillante. Tarte traditionnelle pour 8 personnes. Fait sur commande."
+                                data-product-img="images/patisserie.png"
+                                data-product-type="patisserie"
+                                data-product-price-unit="15000">
+                                <article class="nds-product-card p-3 shadow-sm hover-scale nds-open-modal" role="button" tabindex="0">
+                                    <figure class="mb-3 overflow-hidden rounded-top-2">
+                                        <img src="images/patisserie.png" alt="Tarte Tatin Artisanale" class="img-fluid rounded nds-card-img" loading="lazy">
+                                    </figure>
+                                    <div class="card-body p-2">
+                                        <h4 class="fw-bold text-nds-dark">Tarte Tatin Classique</h4>
+                                        <p class="text-muted small mb-3">Caramélisation parfaite, pâte croustillante. Fait sur commande.</p>
+                                        <div class="nds-card-action-bar">
+                                            <div class="prix">
+                                                <span class="nds-price">15,000 XOF</span>
+                                            </div>
+                                            <button class="btn nds-add-to-cart-btn small w-100 mt-2"><i class="fas fa-calendar-plus"></i> Commander</button>
+                                        </div>
+                                        <small class="text-nds-orange fw-bold mt-3 d-block"><i class="fas fa-tag"></i> Pâtisserie Artisanale</small>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <div class="col-lg-4 col-md-6 nds-product-item" 
+                                data-category="traiteur" data-price="5000" data-stock="in-stock" data-tags="b2b,repas-equilibre"
+                                data-product-name="Formule Déjeuner Pro"
+                                data-product-desc="Plat du jour équilibré, jus frais (0.5L) et dessert. Idéal pour les repas d'entreprise. Pour les commandes B2B uniquement."
+                                data-product-img="images/gamelle.png"
+                                data-product-type="traiteur"
+                                data-product-price-unit="5000">
+                                <article class="nds-product-card p-3 shadow-sm hover-scale nds-open-modal" role="button" tabindex="0">
+                                    <div class="nds-badges">
+                                        <span class="nds-badge-best-seller">POPULAIRE</span>
+                                    </div>
+                                    <figure class="mb-3 overflow-hidden rounded-top-2">
+                                        <img src="images/gamelle.png" alt="Formule Déjeuner Pro" class="img-fluid rounded nds-card-img" loading="lazy">
+                                    </figure>
+                                    <div class="card-body p-2">
+                                        <h4 class="fw-bold text-nds-dark">Formule Déjeuner Pro</h4>
+                                        <p class="text-muted small mb-3">Plat du jour équilibré, jus frais (0.5L) et dessert. Pour B2B.</p>
+                                        <div class="nds-card-action-bar">
+                                            <div class="prix">
+                                                <span class="nds-price">5,000 XOF</span>
+                                            </div>
+                                            <button class="btn nds-add-to-cart-btn small w-100 mt-2"><i class="fas fa-file-contract"></i> Demande Devis</button>
+                                        </div>
+                                        <small class="text-nds-green fw-bold mt-3 d-block"><i class="fas fa-tag"></i> Service Traiteur</small>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <div class="col-lg-4 col-md-6 nds-product-item" 
+                                data-category="mix" data-price="25000" data-stock="in-stock" data-tags="evenement,cocktail-pro"
+                                data-product-name="Cocktail Mangue Passion (5L)"
+                                data-product-desc="Base 5 litres de jus mixés pour vos réceptions et événements. Un goût tropical incontournable. Le cocktail Signature NDS."
+                                data-product-img="images/cocktail.png"
+                                data-product-type="mix"
+                                data-product-price-unit="25000">
+                                <article class="nds-product-card p-3 shadow-sm hover-scale nds-open-modal" role="button" tabindex="0">
+                                    <figure class="mb-3 overflow-hidden rounded-top-2">
+                                        <img src="images/cocktail.png" alt="Cocktail Mangue Passion pour événement" class="img-fluid rounded nds-card-img" loading="lazy">
+                                    </figure>
+                                    <div class="card-body p-2">
+                                        <h4 class="fw-bold text-nds-dark">Cocktail Mangue Passion (5L)</h4>
+                                        <p class="text-muted small mb-3">Base 5 litres de jus mixés pour vos réceptions.</p>
+                                        <div class="nds-card-action-bar">
+                                            <div class="prix">
+                                                <span class="nds-price">25,000 XOF</span>
+                                            </div>
+                                            <button class="btn nds-add-to-cart-btn small w-100 mt-2"><i class="fas fa-cart-plus"></i> Commander</button>
+                                        </div>
+                                        <small class="text-nds-orange fw-bold mt-3 d-block"><i class="fas fa-tag"></i> Cocktail Pro (5L)</small>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <div class="col-lg-4 col-md-6 nds-product-item" 
+                                data-category="jus" data-price="1500" data-stock="in-stock" data-tags="antioxydant,local"
+                                data-product-name="Jus de Tamarin"
+                                data-product-desc="Gourmand et légèrement acidulé. Un trésor local antioxydant. 100% pur fruit. Excellent pour la fatigue."
+                                data-product-img="images/tamarin.png"
+                                data-product-type="boisson"
+                                data-product-price-l="1500"
+                                data-product-price-05l="800">
+                                <article class="nds-product-card p-3 shadow-sm hover-scale nds-open-modal" role="button" tabindex="0">
+                                    <figure class="mb-3 overflow-hidden rounded-top-2">
+                                        <img src="images/tamarin.png" alt="Jus de Tamarin Naturel" class="img-fluid rounded nds-card-img" loading="lazy">
+                                    </figure>
+                                    <div class="card-body p-2">
+                                        <h4 class="fw-bold text-nds-dark">Jus de Tamarin</h4>
+                                        <p class="text-muted small mb-3">Gourmand et légèrement acidulé. Un trésor local antioxydant.</p>
+                                        <div class="nds-card-action-bar">
+                                            <div class="prix">
+                                                <span class="nds-price">1500F/L</span>
+                                            </div>
+                                            <button class="btn nds-add-to-cart-btn small w-100 mt-2"><i class="fas fa-cart-plus"></i> Ajouter (1L)</button>
+                                        </div>
+                                        <small class="text-nds-green fw-bold mt-3 d-block"><i class="fas fa-tag"></i> Jus Classique</small>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <div class="col-lg-4 col-md-6 nds-product-item" 
+                                data-category="patisserie" data-price="35000" data-stock="in-stock" data-tags="personnalise,evenement"
+                                data-product-name="Gâteau Sur-Mesure"
+                                data-product-desc="Gâteau d'événement (mariage, baptême, anniversaire). Design, saveurs et taille personnalisés. Le prix est un point de départ."
+                                data-product-img="images/gateau_anniversaire.png"
+                                data-product-type="patisserie"
+                                data-product-price-unit="35000">
+                                <article class="nds-product-card p-3 shadow-sm hover-scale nds-open-modal" role="button" tabindex="0">
+                                    <div class="nds-badges">
+                                        <span class="nds-badge-new">Sur Mesure</span>
+                                    </div>
+                                    <figure class="mb-3 overflow-hidden rounded-top-2">
+                                        <img src="images/gateau_anniversaire.png" alt="Gâteau d'Anniversaire Personnalisé" class="img-fluid rounded nds-card-img" loading="lazy">
+                                    </figure>
+                                    <div class="card-body p-2">
+                                        <h4 class="fw-bold text-nds-dark">Gâteau Sur-Mesure</h4>
+                                        <p class="text-muted small mb-3">Design personnalisé pour tous vos événements. Dès 35,000 XOF.</p>
+                                        <div class="nds-card-action-bar">
+                                            <div class="prix">
+                                                <span class="nds-price">Dès 35,000 XOF</span>
+                                            </div>
+                                            <button class="btn nds-add-to-cart-btn small w-100 mt-2"><i class="fas fa-pencil-ruler"></i> Configurer</button>
+                                        </div>
+                                        <small class="text-nds-orange fw-bold mt-3 d-block"><i class="fas fa-tag"></i> Commande Spéciale</small>
+                                    </div>
+                                </article>
+                            </div>
+                            
+                            <div class="col-lg-4 col-md-6 nds-product-item" 
+                                data-category="traiteur" data-price="4500" data-stock="in-stock" data-tags="vegan,equilibre"
+                                data-product-name="Gamelle Végétarienne"
+                                data-product-desc="Recette sans viande, riche en protéines végétales et légumes frais de saison. Un repas complet et sain livré à votre bureau."
+                                data-product-img="images/gamelle_veggie.png"
+                                data-product-type="traiteur"
+                                data-product-price-unit="4500">
+                                <article class="nds-product-card p-3 shadow-sm hover-scale nds-open-modal" role="button" tabindex="0">
+                                    <figure class="mb-3 overflow-hidden rounded-top-2">
+                                        <img src="images/gamelle_veggie.png" alt="Gamelle Végétarienne Fraîche" class="img-fluid rounded nds-card-img" loading="lazy">
+                                    </figure>
+                                    <div class="card-body p-2">
+                                        <h4 class="fw-bold text-nds-dark">Gamelle Végétarienne</h4>
+                                        <p class="text-muted small mb-3">Repas sans viande, riche en protéines végétales. Option abonnement disponible.</p>
+                                        <div class="nds-card-action-bar">
+                                            <div class="prix">
+                                                <span class="nds-price">4,500 XOF</span>
+                                            </div>
+                                            <button class="btn nds-add-to-cart-btn small w-100 mt-2"><i class="fas fa-concierge-bell"></i> S'Abonner</button>
+                                        </div>
+                                        <small class="text-nds-green fw-bold mt-3 d-block"><i class="fas fa-tag"></i> Service Traiteur</small>
+                                    </div>
+                                </article>
+                            </div>
+                            
+                            <div class="col-lg-4 col-md-6 nds-product-item" 
+                                data-category="mix" data-price="10000" data-stock="in-stock" data-tags="cadeau,mix,bestseller"
+                                data-product-name="Box Cadeau Gourmande"
+                                data-product-desc="Assortiment de 4 jus (0.5L) et 2 pâtisseries individuelles. Parfait pour un cadeau client ou un anniversaire. Emballage premium."
+                                data-product-img="images/box_gourmande.png"
+                                data-product-type="mix"
+                                data-product-price-unit="10000">
+                                <article class="nds-product-card p-3 shadow-sm hover-scale nds-open-modal" role="button" tabindex="0">
+                                    <div class="nds-badges">
+                                        <span class="nds-badge-best-seller">TOP CADEAU</span>
+                                    </div>
+                                    <figure class="mb-3 overflow-hidden rounded-top-2">
+                                        <img src="images/box_gourmande.png" alt="Box Cadeau Gourmande NDS" class="img-fluid rounded nds-card-img" loading="lazy">
+                                    </figure>
+                                    <div class="card-body p-2">
+                                        <h4 class="fw-bold text-nds-dark">Box Cadeau Gourmande</h4>
+                                        <p class="text-muted small mb-3">Assortiment de jus et pâtisseries individuelles. Idéal pour offrir.</p>
+                                        <div class="nds-card-action-bar">
+                                            <div class="prix">
+                                                <span class="nds-price">10,000 XOF</span>
+                                            </div>
+                                            <button class="btn nds-add-to-cart-btn small w-100 mt-2"><i class="fas fa-gift"></i> Acheter</button>
+                                        </div>
+                                        <small class="text-nds-orange fw-bold mt-3 d-block"><i class="fas fa-tag"></i> Coffret Mixte</small>
+                                    </div>
+                                </article>
+                            </div>
+                            
+                            <div class="col-lg-4 col-md-6 nds-product-item" 
+                                data-category="jus" data-price="2500" data-stock="in-stock" data-tags="naturel,pique"
+                                data-product-name="Gingembre Pur (Shot)"
+                                data-product-desc="Concentré de gingembre ultra-vitaminé, sans sucre ajouté. Un véritable coup de fouet naturel pour l'énergie et la gorge."
+                                data-product-img="images/gingembre_pur.png"
+                                data-product-type="boisson"
+                                data-product-price-l="2500"
+                                data-product-price-05l="1300">
+                                <article class="nds-product-card p-3 shadow-sm hover-scale nds-open-modal" role="button" tabindex="0">
+                                    <div class="nds-badges">
+                                        <span class="nds-badge-new">Pur Shot</span>
+                                    </div>
+                                    <figure class="mb-3 overflow-hidden rounded-top-2">
+                                        <img src="images/gingembre_pur.png" alt="Jus de Gingembre Pur et Concentré" class="img-fluid rounded nds-card-img" loading="lazy">
+                                    </figure>
+                                    <div class="card-body p-2">
+                                        <h4 class="fw-bold text-nds-dark">Gingembre Pur (Shot)</h4>
+                                        <p class="text-muted small mb-3">Concentré de gingembre ultra-vitaminé. Un véritable coup de fouet naturel.</p>
+                                        <div class="nds-card-action-bar">
+                                            <div class="prix">
+                                                <span class="nds-price">2500F/L</span>
+                                            </div>
+                                            <button class="btn nds-add-to-cart-btn small w-100 mt-2"><i class="fas fa-cart-plus"></i> Ajouter (1L)</button>
+                                        </div>
+                                        <small class="text-nds-green fw-bold mt-3 d-block"><i class="fas fa-tag"></i> Jus Premium & Piquant</small>
+                                    </div>
+                                </article>
+                            </div>
+                            
+                            <div class="col-lg-4 col-md-6 nds-product-item" 
+                                data-category="patisserie" data-price="800" data-stock="in-stock" data-tags="petit-dejeuner,snack"
+                                data-product-name="Muffins aux Fruits"
+                                data-product-desc="Muffins artisanaux (myrtilles, chocolat, vanille). Parfaits pour la pause-café ou le petit-déjeuner. Vente à l'unité et par lots (prix dégressif)."
+                                data-product-img="images/muffins.png"
+                                data-product-type="patisserie"
+                                data-product-price-unit="800">
+                                <article class="nds-product-card p-3 shadow-sm hover-scale nds-open-modal" role="button" tabindex="0">
+                                    <figure class="mb-3 overflow-hidden rounded-top-2">
+                                        <img src="images/muffins.png" alt="Muffins aux Myrtilles Artisanaux" class="img-fluid rounded nds-card-img" loading="lazy">
+                                    </figure>
+                                    <div class="card-body p-2">
+                                        <h4 class="fw-bold text-nds-dark">Muffins aux Fruits</h4>
+                                        <p class="text-muted small mb-3">Parfaits pour la pause-café. Vente à l'unité.</p>
+                                        <div class="nds-card-action-bar">
+                                            <div class="prix">
+                                                <span class="nds-price">800 XOF</span>
+                                            </div>
+                                            <button class="btn nds-add-to-cart-btn small w-100 mt-2"><i class="fas fa-cart-plus"></i> Ajouter</button>
+                                        </div>
+                                        <small class="text-nds-orange fw-bold mt-3 d-block"><i class="fas fa-tag"></i> Pâtisserie Simple</small>
+                                    </div>
+                                </article>
+                            </div>
+                            
+                            <div class="col-lg-4 col-md-6 nds-product-item" 
+                                data-category="traiteur" data-price="45000" data-stock="in-stock" data-tags="evenement,b2b,cocktail-pro"
+                                data-product-name="Plateau Traiteur Cocktail"
+                                data-product-desc="Assortiment de mignardises salées/sucrées (40 pièces) idéal pour les cocktails, réunions ou événements d'entreprise. Livraison sur Douala et Yaoundé."
+                                data-product-img="images/plateau_traiteur.png"
+                                data-product-type="traiteur"
+                                data-product-price-unit="45000">
+                                <article class="nds-product-card p-3 shadow-sm hover-scale nds-open-modal" role="button" tabindex="0">
+                                    <figure class="mb-3 overflow-hidden rounded-top-2">
+                                        <img src="images/plateau_traiteur.png" alt="Plateau Traiteur Froid et Gourmand" class="img-fluid rounded nds-card-img" loading="lazy">
+                                    </figure>
+                                    <div class="card-body p-2">
+                                        <h4 class="fw-bold text-nds-dark">Plateau Traiteur Cocktail</h4>
+                                        <p class="text-muted small mb-3">Assortiment de mignardises (40 pièces) pour vos événements.</p>
+                                        <div class="nds-card-action-bar">
+                                            <div class="prix">
+                                                <span class="nds-price">45,000 XOF</span>
+                                            </div>
+                                            <button class="btn nds-add-to-cart-btn small w-100 mt-2"><i class="fas fa-file-contract"></i> Demande Devis</button>
+                                        </div>
+                                        <small class="text-nds-green fw-bold mt-3 d-block"><i class="fas fa-tag"></i> Service Événement</small>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <div class="col-lg-12 mt-5">
+                                <div class="nds-bandeau-cta py-4 px-4 rounded-3 text-center shadow-lg">
+                                    <h3 class="text-white mb-3 fw-bold">Vous ne trouvez pas ce que vous cherchez ?</h3>
+                                    <p class="text-white-50 lead mb-4">Contactez notre service commercial pour toute commande personnalisée (jus spéciaux, grands événements, traiteur).</p>
+                                    <a href="contact.html" class="btn nds-cta-btn-inverted" role="button">NOUS CONTACTER <i class="fas fa-headset ms-2"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="nds-footer py-5" role="contentinfo">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 nds-footer-about">
+                    <h5 class="text-white mb-4"><i class="fas fa-leaf me-2 text-nds-green"></i> ND's REFRESHMENT</h5>
+                    <p class="text-white-50 small">L'agroalimentaire réinventé. Qualité, fraîcheur et service professionnel. Notre mission : vous offrir le meilleur de la nature.</p>
+                    <p class="text-white-50 small mt-3">Une plateforme Sécurisé, performante et optimisées pour vous servir afin de vous faire vivre l'explosion de saveurs naturelles.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="text-white mb-4">Navigation Rapide</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="products.html" class="nds-footer-link">Jus & Saveurs (Boutique)</a></li>
+                        <li><a href="services.html" class="nds-footer-link">Produits de patisserie</a></li>
+                        <li><a href="about.html" class="nds-footer-link">Services Pro (Cocktails, Traiteur)</a></li>
+                        <li><a href="admin-login.html" class="nds-footer-link fw-bold text-nds-orange">Espace Administrateur</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="text-white mb-4">LOCALISATION: DOUALA, LOGPOM ENTREE CHEFFERIE</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="contact.html" class="nds-footer-link">Nous Contacter (Hotline)</a></li>
+                        <li><a href="reviews.html" class="nds-footer-link">Laisser un Avis Client</a></li>
+                        <li><a href="#" class="nds-footer-link">Conditions Générales de Vente</a></li>
+                        <li><a href="#" class="nds-footer-link">Politique RGPD & Confidentialité</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h5 class="text-white mb-4">Réseaux Sociaux</h5>
+                    <div class="social-icons">
+                        <a href="#" class="nds-social-icon" aria-label="Notre page Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="nds-social-icon" aria-label="Notre compte Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="nds-social-icon" aria-label="Notre profil LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="nds-social-icon" aria-label="Notre chaîne YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4 border-secondary opacity-25">
+            <div class="text-center text-white-50 pt-3 small">
+                <p>&copy; 2025 ND's REFRESHMENT. Tous droits réservés. <span class="fw-bold">Design Web Premium Par Ing Vladimir DONFACK.</span></p>
+            </div>
+        </div>
+    </footer>
+    <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content nds-modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <h2 class="modal-title fw-bold text-nds-dark" id="modalProductName">Nom du Produit</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                </div>
+
+
+
+                <!--GESTION DU MODAL-->
+
+                
+
+                <div class="modal-body p-4 p-md-5">
+                    <div class="row">
+                        <div class="col-md-5 mb-4 mb-md-0">
+                            <img id="modalProductImage" src="images/placeholder.png" alt="Image du produit" class="img-fluid rounded-3 shadow-sm">
+                        </div>
+                        <div class="col-md-7">
+                            <h3 class="h4 fw-bold text-nds-orange mb-3">Détails Complets</h3>
+                            <p id="modalProductDescription" class="lead text-muted mb-4">Description complète du produit.</p>
+
+                            <div id="modalPriceOptions" class="mb-4">
+                                </div>
+
+                            <div class="d-flex align-items-center mb-4 nds-quantity-control">
+                                <span class="fw-bold me-3 text-nds-dark">Quantité :</span>
+                                <div class="input-group" style="width: 150px;">
+                                    <button class="btn btn-outline-secondary nds-qty-btn" type="button" id="decreaseQuantity">-</button>
+                                    <input type="number" class="form-control text-center fw-bold" id="quantityInput" value="1" min="1" aria-label="Quantité à acheter">
+                                    <button class="btn btn-outline-secondary nds-qty-btn" type="button" id="increaseQuantity">+</button>
+                                </div>
+                                <span id="quantityUnitDisplay" class="ms-3 text-muted small">(Litre(s) ou Unité(s))</span>
+                            </div>
+                            
+                            <hr>
+                            
+                            <button type="button" class="btn nds-cta-btn w-100 fw-bold mt-3" id="addToCartModalBtn">
+                                <i class="fas fa-shopping-basket me-2"></i> Ajouter au Panier pour <span id="modalTotalPrice">0 XOF</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+    <script src="products-script.js"></script> </body>
+</html>

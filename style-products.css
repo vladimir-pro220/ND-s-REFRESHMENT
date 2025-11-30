@@ -1,0 +1,215 @@
+/* ================================================================= */
+/* ND's REFRESHMENT - STYLE CSS POUR LA PAGE PRODUITS (2025) */
+/* Extensions du Design System pour les Filtres, la Grille et la Structure. */
+/* ================================================================= */
+
+/* ================================================= */
+/* 0. IMPORTATION DES TOKENS (Variables) */
+/* ================================================= */
+
+/* L'importation des tokens garantit l'accès aux variables définies dans style.css */
+/* Pour ce cas, on suppose que les variables de style.css sont déjà chargées/connues. */
+
+
+/* ================================================= */
+/* 1. STYLES DE STRUCTURE DE PAGE */
+/* ================================================= */
+
+.page-hero-title {
+    /* Utilisation des couleurs de la charte */
+    background-color: var(--nds-dark-bg);
+    padding-top: 120px !important; /* Ajustement pour le header fixe */
+    padding-bottom: 50px !important;
+}
+
+.nds-product-grid {
+    /* Style pour le conteneur de la grille de produits */
+    transition: opacity 0.4s ease-in-out;
+}
+.nds-product-grid.loading {
+    opacity: 0.4;
+    pointer-events: none;
+}
+.nds-product-item {
+    /* Conteneur de chaque produit */
+    transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+}
+.nds-product-item.filtered-out {
+    /* Rendu des éléments filtrés invisibles */
+    display: none !important;
+}
+
+/* ================================================= */
+/* 2. STYLES DES FILTRES (SIDEBAR) */
+/* ================================================= */
+
+.nds-filter-sidebar {
+    border: 1px solid var(--nds-border-color);
+    padding-top: 15px;
+    padding-bottom: 15px;
+    min-height: 400px;
+    top: 120px; /* Le fait coller sous le header */
+}
+
+.nds-filter-title {
+    color: var(--nds-text-dark);
+    border-bottom: 3px solid var(--nds-orange);
+    padding-bottom: 10px;
+    margin-bottom: 25px !important;
+}
+
+.nds-filter-group {
+    border-bottom: 1px solid var(--nds-border-color);
+    padding-bottom: 20px;
+}
+
+/* Liste de Boutons/Catégories */
+.nds-filter-btn {
+    font-weight: 500;
+    color: var(--nds-text-dark);
+    border: none;
+    padding: 12px 15px;
+    transition: background-color 0.3s, color 0.3s, border-left 0.3s;
+    border-left: 5px solid transparent;
+}
+.nds-filter-btn:hover {
+    background-color: var(--nds-light-bg);
+    color: var(--nds-orange);
+}
+.nds-filter-btn.active {
+    background-color: var(--nds-orange) !important;
+    color: var(--nds-white) !important;
+    border-color: var(--nds-green);
+    font-weight: 700;
+    box-shadow: 0 0 0 3px rgba(56, 161, 105, 0.3); /* Halo Vert Amélioré */
+}
+.nds-filter-btn.active i {
+    color: var(--nds-white) !important;
+}
+
+/* Styles pour le Range Slider (Prix) */
+.nds-range-slider {
+    --bs-form-range-thumb-bg: var(--nds-orange);
+    --bs-form-range-track-bg: var(--nds-light-bg);
+}
+
+/* Styles pour les Checkboxes (Qualité) */
+.nds-checkbox-check .form-check-input:checked {
+    background-color: var(--nds-green);
+    border-color: var(--nds-green);
+}
+
+/* ================================================= */
+/* 3. STYLES SPÉCIFIQUES AUX CARTES PRODUITS */
+/* ================================================= */
+
+.nds-product-card {
+    position: relative;
+    cursor: pointer; /* Indique que la carte est cliquable */
+}
+
+/* Prix principal (Plus grand) */
+.nds-price {
+    font-size: 1.5rem; 
+    font-weight: 800;
+    color: var(--nds-orange);
+}
+
+/* Bouton dans la carte (légèrement plus petit pour la grille) */
+.nds-add-to-cart-btn.small {
+    padding: 8px 15px;
+    font-size: 0.85rem;
+    border-radius: 50px;
+    font-weight: 700;
+    min-width: 120px;
+    transition: all 0.3s;
+    background-color: var(--nds-orange);
+    color: var(--nds-white);
+    border: 2px solid var(--nds-orange);
+}
+.nds-add-to-cart-btn.small:hover {
+    background-color: transparent;
+    color: var(--nds-orange);
+}
+.nds-add-to-cart-btn.btn-success {
+    background-color: var(--nds-green) !important;
+    border-color: var(--nds-green) !important;
+}
+
+/* Visuel pour produit en rupture/stock bas */
+.nds-product-item[data-stock="out-of-stock"] .nds-product-card {
+    opacity: 0.5;
+    pointer-events: none;
+    filter: grayscale(80%);
+}
+
+/* ================================================= */
+/* 4. STYLES SPÉCIFIQUES À LA MODALE PRODUIT (Nouveau) */
+/* ================================================= */
+
+.nds-modal-content {
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Styles de la gestion de quantité dans la modale */
+.nds-quantity-control .nds-qty-btn {
+    width: 40px;
+    font-weight: 700;
+    color: var(--nds-orange);
+    border-color: var(--nds-border-color);
+    transition: all 0.2s;
+}
+
+.nds-quantity-control .nds-qty-btn:hover {
+    background-color: var(--nds-orange);
+    color: var(--nds-white);
+    border-color: var(--nds-orange);
+}
+
+.nds-quantity-control #quantityInput {
+    border-color: var(--nds-border-color);
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.nds-quantity-control .form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(255, 127, 0, 0.25); /* Anneau de focus orange */
+    border-color: var(--nds-orange);
+}
+
+/* Style du bouton CTA dans la modale */
+.nds-cta-btn {
+    /* Style standard pour un bouton d'action principal */
+    background-color: var(--nds-green);
+    color: var(--nds-white);
+    border-radius: 50px;
+    padding: 12px 20px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+.nds-cta-btn:hover {
+    background-color: #2b8450; /* Vert foncé */
+    transform: translateY(-1px);
+    color: var(--nds-white);
+}
+
+/* Styles pour les options de prix/volume */
+#modalPriceOptions .form-check-input:checked {
+    background-color: var(--nds-orange);
+    border-color: var(--nds-orange);
+}
+#modalPriceOptions .form-check-input:focus {
+    box-shadow: 0 0 0 0.25rem rgba(255, 127, 0, 0.25);
+}
+
+/* ================================================= */
+/* 5. MEDIA QUERIES SPÉCIFIQUES (Responsive) */
+/* ================================================= */
+
+@media (max-width: 991.98px) {
+    .nds-filter-sidebar {
+        position: static !important;
+        top: auto !important;
+        margin-bottom: 30px;
+    }
+}
